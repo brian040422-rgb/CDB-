@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>籃球能力段位</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap">
+<style>
+/* VOICE: 像跟好朋友分享的教練，輕鬆但專業
+   IDEA: 測完馬上拿到一張「球員卡」，數據一起送給教練
+   PICTURE: 4 顆有個性的籃球角色，各自一款卡框
+   COLOUR and TYPE: CDB 品牌——米色底、黑色粗體、橘 #E8622D；首頁黑底；Noto Sans TC 900 + Oswald 數字
+   LAYOUT: 單欄手機優先，卡片置中為主角 */
+:root{color-scheme:light;--bg:#F5EFE3;--ink:#16140f;--muted:#6f6758;--line:#DDD3BF;--paper:#FBF8F1;--or:#E8622D;--dark:#121110}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;
+ padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0));transition:background .3s}
+body.dark{background:var(--dark);color:#F5EFE3}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:520px;margin:0 auto;min-height:100svh}
+.fade{animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes deal{from{opacity:0;transform:translateY(30px) rotate(-6deg) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.oline{width:44px;height:4px;background:var(--or);border-radius:2px}
+.btn{border:2px solid currentColor;background:transparent;border-radius:999px;padding:13px 26px;font-weight:700;min-height:50px;transition:transform .12s;text-align:center;text-decoration:none;display:inline-block;color:inherit}
+.btn:active{transform:scale(.97)}
+.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.link{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:14px;padding:12px}
+body.dark .link{color:#b5ab97}
+.center{text-align:center}
+</style>
+</head><body>
+
+<style>
+.pc{--f:#E8622D;--l:#fff;--d:#333;width:100%;max-width:330px;margin:0 auto;border-radius:22px;padding:9px;background:linear-gradient(135deg,var(--l) 0%,var(--f) 30%,var(--d) 55%,var(--f) 78%,var(--l) 100%);box-shadow:0 18px 40px -18px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.35);position:relative}
+.pc.deal{animation:deal .6s cubic-bezier(.2,.9,.3,1.2) both}
+.pc.glow{box-shadow:0 0 0 2px var(--l),0 0 34px -4px var(--f),0 18px 40px -18px rgba(0,0,0,.55)}
+.pc.shine .pc-art::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 45%,transparent 58%) no-repeat;background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;mix-blend-mode:overlay}
+@keyframes shine{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+.pc-top .tier{display:flex;align-items:center;gap:5px;font-size:14px}
+.pc-top .tier svg{width:22px;height:26px}
+.pc-top .stars{color:var(--s);letter-spacing:1px;font-size:14px;-webkit-text-stroke:.6px var(--d)}
+.pc.mini .pc-top .tier span{display:none}.pc.mini .pc-top .stars{font-size:10px}.pc.mini .pc-top .tier svg{width:14px;height:17px}
+.pc-in{background:var(--paper);border-radius:15px;overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+.pc-top{display:flex;justify-content:space-between;align-items:center;padding:9px 13px 7px;font-weight:900;font-size:13px}
+.pc-top .no{font-family:Oswald,sans-serif;font-size:17px}
+.pc-top .ty{background:var(--f);color:#fff;border-radius:999px;padding:1px 11px;font-size:12px}
+.pc-top .br{font-family:Oswald,sans-serif;font-size:15px}
+.pc-art{position:relative;margin:0 10px;border-radius:12px;aspect-ratio:1.12;overflow:hidden;
+ background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--f) 26%,#fff) 0 30%,transparent 31%),
+  repeating-linear-gradient(135deg,color-mix(in srgb,var(--f) 16%,#fff) 0 10px,color-mix(in srgb,var(--f) 9%,#fff) 10px 20px)}
+.pc-art::before{content:"";position:absolute;left:50%;bottom:-38%;width:78%;aspect-ratio:1;transform:translateX(-50%);border:3px solid color-mix(in srgb,var(--f) 45%,#fff);border-radius:50%}
+.pc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);mix-blend-mode:soft-light}
+.pc-art svg{position:absolute;inset:2% 0 0;width:100%;height:98%}
+.pc-name{background:var(--ink);color:#fff;margin:-16px 22px 0;position:relative;z-index:1;border-radius:10px;padding:7px 10px 6px;text-align:center;line-height:1.15}
+.pc-name b{display:block;font-size:24px;font-weight:900;letter-spacing:.04em}
+.pc-name small{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.18em;color:var(--s)}
+.pc-name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-top .nick{flex:1;text-align:center;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.pc.mini .pc-top .nick{display:none}
+.pc.myth{background:linear-gradient(135deg,#FF6B8B 0%,#FFB443 20%,#FFE45E 35%,#5CD68A 52%,#4DA3FF 68%,#9B6BFF 84%,#FF6BD5 100%)}
+.pc.myth.glow{box-shadow:0 0 0 2px #fff,0 0 40px -2px #B48CFF,0 18px 40px -18px rgba(0,0,0,.55)}
+.pc.myth .pc-top .stars{background:linear-gradient(90deg,#FF6B8B,#FFE45E,#5CD68A,#4DA3FF,#9B6BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.pc.elite .pc-in{background:var(--cardbg);color:#F5EFE3}
+.pc.elite.lg{--cardbg:#17120a}.pc.elite.my{--cardbg:#0d0a26}
+.pc.elite.lg .pc-art{background:radial-gradient(circle at 50% 55%,#4a3c1e 0,#1d160a 55%,#0d0a05 100%)}
+.pc.elite.my .pc-art{background:radial-gradient(circle at 50% 50%,#3a2a8a 0,#140e3e 55%,#06041a 100%)}
+.pc.elite .pc-art::before{border-color:rgba(255,255,255,.12)}
+.pc.elite .pc-name{background:#000;box-shadow:0 0 0 1.5px var(--s)}
+.pc.elite .pc-name b{color:var(--l)}
+.pc.elite .pc-who,.pc.elite .pc-stats span{color:#b5ab97}
+.pc.elite .pc-stats div{border-top-color:rgba(255,255,255,.15)}
+.pc.elite .pc-stats .hi b{color:var(--l)}
+.roman{font-family:Oswald,sans-serif;font-weight:700;font-size:15px;line-height:1.3;padding:0 10px;border-radius:6px;background:linear-gradient(180deg,var(--l),var(--f));color:#16140f;border:1.5px solid #16140f;letter-spacing:.06em;box-shadow:0 0 10px -2px var(--l)}
+.pc.my .roman{background:linear-gradient(90deg,#FF6B8B,#FFE45E,#5CD68A,#4DA3FF,#C46BFF)}
+.pc.mini .roman{font-size:10px;padding:0 6px}
+.cn{position:absolute;width:34px;height:34px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.cn svg{width:100%;height:100%}
+.cn.tl{top:2px;left:2px}.cn.tr{top:2px;right:2px;transform:scaleX(-1)}.cn.bl{bottom:2px;left:2px;transform:scaleY(-1)}.cn.br{bottom:2px;right:2px;transform:scale(-1,-1)}
+.pc.mini .cn{width:20px;height:20px}
+.pc-who{text-align:center;font-size:13.5px;color:var(--muted);padding:8px 10px 2px;font-weight:500}
+.pc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;padding:6px 12px 12px}
+.pc-stats div{text-align:center;border-top:1px solid var(--line);padding-top:5px}
+.pc-stats span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pc-stats b{font-family:Oswald,sans-serif;font-size:21px;line-height:1.1}
+.pc-stats .hi b{color:var(--d)}
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center}
+.tiers svg{width:100%;max-width:56px;height:auto}
+.tiers b{display:block;font-size:14px;font-weight:900}
+.tiers small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.legend{background:linear-gradient(135deg,#0B0906 0%,#3A3022 55%,#8A6A22 100%);color:#fff;border:2px solid #E9C25A;border-radius:20px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.embrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:min(100%,380px)}
+.embrow svg{width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.dex{margin-inline:calc(50% - 50vw);min-height:100svh;padding:40px max(16px,calc(50vw - 270px)) 50px;background:radial-gradient(circle at 50% 0,#1c3358,#0b1424 70%);color:#fff}
+.dex h1{text-align:center;font-size:clamp(28px,8vw,36px);font-weight:900;color:#FFD45A}
+.dsub{text-align:center;margin:6px 0 20px;color:#9fb3d1;font-size:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.drow{display:flex;gap:12px;align-items:center;border:2px solid #2d5a9a;background:linear-gradient(90deg,rgba(45,90,154,.35),rgba(11,20,36,.6));border-radius:6px;padding:6px 12px 6px 6px}
+.drow svg{width:84px;height:84px;flex:none}
+.drow b{display:block;font-size:20px;color:#FFD45A}.drow span{font-size:14px;color:#e4ecf8;line-height:1.5;display:block}
+.dcert{display:block;padding:0}
+.dcert summary{display:flex;gap:12px;align-items:center;padding:6px 12px 6px 6px;cursor:pointer;list-style:none}
+.dcert summary svg{width:100px;height:100px}
+.dcert summary::-webkit-details-marker{display:none}
+.dcert[open] summary span{color:#FFD45A}
+.dcert ul{margin:0;padding:4px 16px 14px 34px;font-size:14.5px;line-height:1.6;color:#e4ecf8}
+.dcert li{margin-bottom:6px}
+.dcert .obs{display:block;color:#9fb3d1;font-size:13px}
+.rule{margin-top:16px;border:1.5px dashed #FFD45A;border-radius:8px;padding:12px 14px;font-size:14px;color:#e4ecf8}
+.rule b{display:block;color:#FFD45A;margin-bottom:2px}
+@keyframes fxPulse{0%,100%{opacity:.12;transform:scale(.9)}50%{opacity:.42;transform:scale(1.06)}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+@keyframes fxSpinR{to{transform:rotate(-360deg)}}
+@keyframes fxTwinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fxMeteor{0%{transform:translate(0,0);opacity:0}10%{opacity:1}60%{transform:translate(-120px,56px);opacity:0}100%{opacity:0}}
+@keyframes fxHue{to{filter:hue-rotate(360deg)}}
+svg.fx{overflow:visible}
+svg.fx5,svg.fx6,svg.fx7,svg.fx8{animation:fxBob 3s ease-in-out infinite}
+@keyframes fxBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.course{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--paper)}
+.course b{font-size:16px}.course p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.course.hot{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
+.course.hot b::after{content:"  ★ 推薦";color:var(--or);font-size:13px}
+.reco{margin-top:12px;background:var(--dark);color:#F5EFE3;border-radius:14px;padding:14px 16px}
+.reco small{color:#FFD45A;font-weight:700}.reco b{display:block;font-size:18px;margin:2px 0 4px}.reco p{margin:0;font-size:15px;color:#e5dccb}
+.chip.dk{border-color:#F5EFE3;color:#F5EFE3}.chip.dk[aria-pressed="true"]{background:#F5EFE3;color:#16140f}
+.gwrap{width:100%;max-width:380px}
+.gcard{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));animation:deal .6s cubic-bezier(.2,.9,.3,1.2) both}
+.gcard .emb{animation:float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.legend svg{width:64px;height:75px}
+.legend h3{font-size:19px;font-weight:900;margin-bottom:4px}
+.legend p{margin:0;font-size:15px;color:#f3e6c2}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lgrid p{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.lgrid p b{color:var(--ink);display:block;font-size:14px}
+.pc.mini{max-width:none;padding:6px;border-radius:16px}
+.pc.mini .pc-in{border-radius:11px}
+.pc.mini .pc-top{padding:5px 8px 4px;font-size:10px}
+.pc.mini .pc-art{margin:0 6px}
+.pc.mini .pc-name{margin:-10px 8px 8px;padding:4px 4px 3px}.pc.mini .pc-name b{font-size:14px}.pc.mini .pc-name small{font-size:8px;letter-spacing:.1em}
+</style>
+
+<style>
+.landing{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-block:44px;color:#F5EFE3}
+.landing .kick{font-weight:700;font-size:14px;color:#b5ab97}
+.landing h1{font-size:clamp(40px,12vw,56px);font-weight:900;line-height:1.08}
+.landing p{margin:0;max-width:30ch;color:#cfc6b2}
+.fan{position:relative;width:min(100%,360px);height:clamp(170px,48vw,215px);margin:10px 0 6px}
+.fan .pc{position:absolute;width:31%;top:0;left:50%;transform-origin:50% 120%}
+.fan .pc:nth-child(1){transform:translateX(-150%) rotate(-14deg) translateY(16px)}
+.fan .pc:nth-child(2){transform:translateX(-82%) rotate(-5deg)}
+.fan .pc:nth-child(3){transform:translateX(-18%) rotate(5deg)}
+.fan .pc:nth-child(4){transform:translateX(50%) rotate(14deg) translateY(16px)}
+.landing .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.landing .btn:not(.or){color:#F5EFE3}
+.page{padding-block:44px 48px;display:flex;flex-direction:column;gap:24px}
+.page h1{font-size:clamp(28px,8vw,36px);font-weight:900;line-height:1.3}
+.sub{color:var(--muted);margin:0;line-height:1.8}
+.dexgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.axis{font-size:13.5px;color:var(--muted);text-align:center;margin:8px 0 0}
+.field label,.flab{display:block;font-weight:700;margin-bottom:10px}
+.field input{width:100%;background:transparent;border:0;border-bottom:3px solid var(--ink);padding:10px 4px;font:inherit;font-size:18px;color:var(--ink);border-radius:0}
+.field input::placeholder{color:#a79e8a}
+.field input:focus{outline:none;border-bottom-color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font-weight:500;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.err{color:#B3361C;font-size:14px;min-height:1.4em}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;top:0;height:6px;background:var(--line);z-index:5}
+.bar i{display:block;height:100%;background:var(--or);transition:width .35s ease}
+.quiz{min-height:100svh;position:relative;overflow:hidden;padding:0 0 32px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;margin-top:70px}
+.qno{font-family:Oswald,sans-serif;font-size:clamp(64px,20vw,96px);line-height:.9;color:var(--or)}
+.qno small{font-size:.32em;color:var(--muted);margin-left:6px}
+.qarea{font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px}
+.quiz h2{font-size:clamp(23px,6.4vw,30px);font-weight:900;line-height:1.5}
+.remind{font-size:15px;color:var(--muted);border-left:3px solid var(--or);padding-left:12px}
+.remind b{color:var(--ink)}
+.scale{display:flex;margin-top:6px}
+.opt{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;border:0;background:none;padding:0}
+.opt:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 22px);width:calc(100% - 44px);height:3px;background:var(--ink)}
+.node{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);transition:background .15s,transform .15s;position:relative;overflow:hidden}
+.opt[aria-checked="true"] .node{background:var(--or)}
+.opt[aria-checked="true"] .node::before,.opt[aria-checked="true"] .node::after{content:"";position:absolute;background:var(--ink)}
+.opt[aria-checked="true"] .node::before{left:0;right:0;top:50%;height:2px;margin-top:-1px}
+.opt[aria-checked="true"] .node::after{top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
+.opt:active .node{transform:scale(.9)}
+.opt span{writing-mode:vertical-rl;text-orientation:upright;margin-top:14px;font-size:15px;letter-spacing:.12em;line-height:1.15}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav button{background:none;border:0;padding:10px 4px;font-size:15px;min-height:44px}
+</style>
+
+<style>
+.res{padding-bottom:56px;display:flex;flex-direction:column;gap:22px}
+.hero{background:var(--dark);color:#F5EFE3;margin-inline:calc(50% - 50vw);padding:34px max(16px,calc(50vw - 260px)) 40px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.hero .kick{font-size:14px;color:#b5ab97;font-weight:700}
+.hero h1{font-size:clamp(30px,8.6vw,40px);font-weight:900;line-height:1.15}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px}
+.blk{border-top:1px solid var(--line);padding-top:16px}
+.blk h3{font-size:19px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.blk h3::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--or);flex:none}
+.blk p{margin:0}
+.rows{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:15px}
+.row .v{font-family:Oswald,sans-serif;font-size:18px}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1.5px solid var(--ink);white-space:nowrap;margin-right:6px}
+.badge.hot{background:var(--or);color:#fff;border-color:var(--or)}
+.track{height:10px;border-radius:999px;background:var(--line);margin-top:6px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--or)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.tip{background:var(--paper);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.send{background:var(--ink);color:#F5EFE3;border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.send h3{font-size:20px;font-weight:900}
+.send .sub{color:#cfc6b2}
+.send .field input{border-bottom-color:#F5EFE3;color:#F5EFE3}
+.send .field input::placeholder{color:#8f8676}
+.send .err{color:#FF9C86}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfc6b2;cursor:pointer}
+.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--or);flex:none}
+.sent{background:#2b4a20;color:#e6f5dc;border-radius:14px;padding:12px 14px;font-weight:700}
+.end{font-size:20px;font-weight:900;color:var(--or);line-height:1.4;margin:0}
+.cta{display:flex;flex-direction:column;gap:12px}
+.cta .btn{width:100%}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+{
+/* ===== 收件表單：貼上 Google 表單的預填連結後填入 ===== */
+const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSc3pfqLutiUQW9FcHWeCOhNB8oKQIa0E4NBl0TZXZ_JWmXX1w/viewform',e:{who:'1520969393',nick:'369276113',age:'632482133',tier:'1771775491',role:'48790647',scores:'180757343',focus:'1141888732',parent:'1607976329',phone:'1434680876',raw:'792857941',course:'922357423'}};
+const KIDMODE='B'; /* A：孩子版保留「這週可以先練」；B：孩子版也看成長建議＋課程 */
+
+const AREAS=[['dribble','運球'],['pass','傳球'],['shoot','投籃'],['def','防守'],['sense','跑位讀場'],['body','體能協調'],['drive','球場主動性']];
+const AN=Object.fromEntries(AREAS);
+const SHORT={dribble:'運球',pass:'傳球',shoot:'投籃',def:'防守',sense:'讀場',body:'體能',drive:'主動'};
+/* [面向, 孩子版, 家長版, 反向題, 孩子版(U12+), 家長版(U12+)] */
+const RAW=[
+['dribble','我運球的時候，可以不一直盯著球看','孩子運球時，可以抬頭往前看，不用一直盯著球',0,'有人防守我時，我可以用變向或轉身擺脫','有人防守時，孩子能用變向或轉身擺脫'],
+['dribble','我換手運球的時候，球不太會跑掉','孩子換手運球時，球控制得很穩',0,'我可以用胯下或背後運球換手','孩子能用胯下或背後運球換手'],
+['dribble','旁邊有人跑來跑去，我還是可以繼續運球','孩子在同學干擾下，仍能維持運球',0,'全場推進時，我可以邊運球邊看隊友位置','全場推進時，孩子能邊運球邊觀察隊友'],
+['pass','5 公尺內的距離，我可以把球傳到隊友手上','孩子在 5 公尺內，能把球傳到隊友手上',0,'我接到球後可以馬上傳出，不用多運球','孩子接球後能馬上傳出，不多運球'],
+['pass','隊友在跑的時候，我可以把球傳到他的前面','隊友移動時，孩子能把球傳到對方前方'],
+['pass','我會用胸前傳球，也會用彈地傳球','孩子會用胸前傳球與彈地傳球',0,'有人防守時，我能找到傳球的角度','有防守者時，孩子能找到傳球角度'],
+['shoot','我知道投籃時，腳、手肘和眼睛要怎麼擺','孩子投籃時，腳步、手肘與視線大致正確'],
+['shoot','在籃框下面，我常常可以把球投進去','孩子在籃下近距離，常能投進',0,'有人防守時，我也能完成上籃','有人防守時，孩子仍能完成上籃'],
+['shoot','離籃框遠一點，我也敢出手投籃','孩子在中距離也敢出手投籃',0,'我可以運球急停後跳投','孩子能運球急停後出手'],
+['def','防守的時候，我會蹲低、把手張開','孩子防守時，能保持蹲低、雙手張開'],
+['def','對手運球移動時，我可以用滑步跟上他','對手移動時，孩子能用滑步跟上'],
+['def','球投出去以後，我會去卡位或搶籃板','孩子在投籃後，會主動卡位或搶籃板',0,'隊友被過的時候，我會去補位','隊友被突破時，孩子會主動補位'],
+['sense','沒有拿球的時候，我知道要跑去哪裡','孩子沒拿球時，知道要移動到空位',0,'隊友掩護或擋拆時，我知道該怎麼跑','有掩護或擋拆時，孩子知道怎麼跑位'],
+['sense','我看得出來哪個隊友是空檔','孩子在場上能看出哪位隊友是空檔'],
+['sense','球權一換，我馬上知道要進攻還是防守','球權轉換時，孩子能很快切換攻守',0,'比賽時我會看比分和時間調整打法','孩子會依比分和時間調整打法'],
+['body','我跑跳很久，也不會很快就喘不過氣','孩子連續跑跳時，體力能撐住'],
+['body','做跳繩或需要協調的動作，我很順','孩子做跳繩等協調動作時很順暢'],
+['body','我急停、轉身的時候，比較不會跌倒','孩子急停、轉身時，身體控制穩定'],
+['drive','比賽的時候，我敢向隊友要球','孩子比賽時，敢主動向隊友要球'],
+['drive','失誤以後，我還是會想再試一次','孩子失誤後，會很快調整再試'],
+['drive','學新動作時，就算一開始做不好，我也願意試','孩子學新動作時，就算一開始做不好也願意嘗試'],
+['drive','我會幫隊友加油，或叫隊友的名字','孩子會幫隊友加油、與隊友說話'],
+['drive','比賽落後的時候，我還是想繼續努力','孩子比賽落後時，仍願意繼續努力'],
+['drive','我常常擔心自己做不好，會被別人笑','孩子常擔心自己做不好，會被同學笑',1],
+['drive','上課的時候，我常常等別人先做，我才開始','孩子上課時，常等別人先做，自己才開始',1],
+['drive','我很期待來上籃球課','孩子很期待來上籃球課']
+];
+const SKA=['dribble','pass','shoot','def','sense','body'];
+const ORDERIDX=(()=>{const by=a=>RAW.map((r,i)=>[r,i]).filter(x=>x[0][0]===a).map(x=>x[1]);
+  const sk=[],dr=by('drive');for(let k=0;k<3;k++)for(const a of SKA)sk.push(by(a)[k]);
+  const o=[];let d=0;sk.forEach((x,i)=>{o.push(x);if(i%2===1&&d<dr.length)o.push(dr[d++])});while(d<dr.length)o.push(dr[d++]);return o})();
+const N=ORDERIDX.length,T=3.4;
+const older=age=>!['U8','U10'].includes(age);
+const qtext=(pos,role,age)=>{const r=RAW[ORDERIDX[pos]],o=older(age);return role==='kid'?(o&&r[4]?r[4]:r[1]):(o&&r[5]?r[5]:r[2])};
+const LABELS={kid:['完全不像我','不太像我','普通','有點像我','非常像我'],parent:['完全不符合','不太符合','普通','大致符合','非常符合']};
+const AGES=[['U8','小一～小二'],['U10','小三～小四'],['U12','小五～小六'],['U14','國一～國二'],['U16','國三～高一']];
+const ORDER=['lead','steady','rocket','sprout'];
+const ROLES={
+ lead:{n:'場上指揮官',en:'THE CAPTAIN',no:'01',ty:'指揮型',f:'#E8622D',axis:'技術扎實 × 敢主動',tags:['球技扎實','敢要球','看得見隊友','願意帶頭','越挫越勇'],
+  c:[['目前的強項','基本功已經有一定基礎，而且上場敢主動，是隊友願意把球交給的人。'],['在球場上的樣子','會主動要球、幫隊友加油，失誤後很快再試一次；比賽時眼睛會抬起來找人。'],['下一步適合','把基本功放進有人防守的情境；也可以練「帶隊友一起」，例如傳給空檔、指揮站位。']]},
+ steady:{n:'隱藏王牌',en:'HIDDEN ACE',no:'02',ty:'關鍵型',f:'#22304A',axis:'技術扎實 × 慢熱',tags:['技術穩定','觀察仔細','不愛搶風頭','慢熱型','需要被邀請'],
+  c:[['目前的強項','基本動作做得穩，也很會觀察場上狀況。'],['在球場上的樣子','會等時機才出手，有時把機會讓給別人。不是不會，是還沒覺得「可以了」。'],['下一步適合','給一些小任務，例如「這一輪你負責第一個要球」「每場至少出手兩次」，讓「想做」變成「敢做」。']]},
+ rocket:{n:'熱血發電機',en:'POWER ENGINE',no:'03',ty:'能量型',f:'#E9A219',axis:'基本功待穩 × 敢主動',tags:['熱情滿格','敢嘗試','不怕失誤','愛搶球','基本功待穩'],
+  c:[['目前的強項','學習動機和勇氣很高，是最容易進步的起跑點。'],['在球場上的樣子','常常第一個舉手、第一個衝出去。動作還在磨，所以速度一快偶爾會失控。'],['下一步適合','用「慢一點、做對」的小目標穩住基本功，例如運球不看球走一圈。']]},
+ sprout:{n:'明日之星',en:'RISING STAR',no:'04',ty:'成長型',f:'#4C9A2A',axis:'剛起步 × 慢熱',tags:['剛起步','觀察中','需要安全感','慢慢長','潛力很大'],
+  c:[['目前的強項','現在最大的優勢是「還有最多可以長」，每一個小進步都會特別明顯。'],['在球場上的樣子','可能還在適應球、場地和同伴，會先看別人怎麼做再決定要不要試。'],['下一步適合','先建立「我做得到」的感覺：小步成功、當場被看見；先交到朋友，再談表現。']]}
+};
+const TIPS={dribble:'原地雙手交替運球 30 秒，接著抬頭數教練比出的手指。',pass:'對牆傳球 20 次，目標是每次都打到同一個點。',shoot:'近距離一步投籃：腳站穩、手肘對準、眼看籃框、投完手停住。',def:'防守滑步 3 趟，每一趟都保持蹲低、手張開。',sense:'3 對 2 小遊戲，沒拿球的人先喊「我空檔」。',body:'跳繩與梯步各 1 分鐘，注意落地輕、不跌倒。',drive:'每次上課給自己一個小目標：要一次球、試一個新動作。'};
+
+const S={screen:'landing',role:'kid',name:'',age:'U10',idx:0,ans:[],sound:true,res:{kid:null,parent:null},msg:'',lock:false,pname:'',phone:'',agree:false,course:''};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const fmt=v=>v.toFixed(1);
+
+let ac=null;
+function thump(){if(!S.sound)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(55,t+.14);
+    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+
+function score(ans){
+  const sum={},cnt={};
+  ORDERIDX.forEach((ri,pos)=>{const r=RAW[ri];let v=ans[pos];if(r[3])v=6-v;sum[r[0]]=(sum[r[0]]||0)+v;cnt[r[0]]=(cnt[r[0]]||0)+1});
+  const areas={};for(const [k] of AREAS)areas[k]=sum[k]/cnt[k];
+  let s=0,c=0;for(const k of SKA){s+=sum[k];c+=cnt[k]}
+  const skill=s/c,drive=areas.drive;
+  const sk=SKA.slice().sort((a,b)=>areas[b]-areas[a]);
+  return {areas,skill,ti:tierOf(skill),role:skill>=T?(drive>=T?'lead':'steady'):(drive>=T?'rocket':'sprout'),top:sk.slice(0,2),weak:sk[sk.length-1]};
+}
+
+let uid=0;
+/* 段位（只用名稱與顏色，徽章為自行設計） */
+const TIERS=[
+ {n:'青銅',en:'BRONZE',l:'#F0BE8E',m:'#B9733F',d:'#6E3D1C'},
+ {n:'白銀',en:'SILVER',l:'#FFFFFF',m:'#B9C2CC',d:'#69737F'},
+ {n:'黃金',en:'GOLD',l:'#FFF0B0',m:'#EDB52A',d:'#9A6A06'},
+ {n:'鑽石',en:'DIAMOND',l:'#E4FAFF',m:'#4FBDEB',d:'#1F4FA8'},
+ {n:'菁英',en:'ELITE',l:'#F6D985',m:'#3A3022',d:'#0B0906',s:'#E9C25A',seam:'#E9C25A'},
+ {n:'大師',en:'MASTER',l:'#FFFFFF',m:'#9B6BFF',d:'#2A1A66',s:'#FF6BD5',seam:'#FFFFFF',rb:1}
+];
+const ROMAN=['','I','II','III','IV'];
+const LEGEND_REQ=['完成 3 個菁英挑戰關卡（有人防守完成上籃、全場推進不失誤、3 對 3 送出 2 次助攻）','比賽中穩定用出技術，並連續 2 個月維持菁英 I','能帶隊友：擔任小隊長、示範動作、提醒隊友站位','正式比賽或校隊中有關鍵表現，由教練年度認證'];
+const MYTH_REQ=['維持菁英 IV 半年，並在比賽中擔任關鍵角色','帶領小隊在比賽或聯賽中拿下名次','入選縣市代表隊或選拔隊','教練團年度最高榮譽（每年限 1 人）'];
+const tierOf=sk=>sk<2.6?0:sk<3.4?1:sk<4.2?2:3;
+/* 段位徽章（原創設計，中心為籃球） ti:0 青銅 1 白銀 2 黃金 3 鑽石 4 菁英 5 大師；sub 1–4 */
+const EMB=(()=>{
+ let n=0;const K='#0b0906';
+ const MET={
+  0:['#F3C9A0','#C07E48','#7A4320','#3a1d0a'],
+  1:['#FFFFFF','#D3D9E0','#8C96A3','#3b424c'],
+  2:['#FFF3B8','#F2C23A','#A8740A','#4a3002'],
+  3:['#E9FBFF','#7FD6FF','#2F7FD8','#0e2a66'],
+  4:['#FFF3C4','#F2C94C','#B07A14','#3d2604'],
+  5:['#FFFFFF','#FFE9A8','#E0A93A','#5a3a08']
+ };
+ const LGEM=['#4FC3FF','#B46BFF','#FF5FA2','#FF3B3B'];
+ const LCAPE=['#1F4FA8','#5B2A9E','#8E1F6B','#9E1426'];
+ const MGLOW=[['#FFF3C4','#E0B44A'],['#5CFFC0','#22B8D6','#FF8AD8'],['#8A8CFF','#2A2390'],['#FF6B8B','#FFE45E','#5CD68A','#4DA3FF','#C46BFF']];
+ const grad=(id,c,v)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".7" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`;
+ const BALL={0:['#F6C9A0','#C07E48','#5E3216'],1:['#FFFFFF','#C9D0D8','#5E6874'],2:['#FFF6C2','#F2C23A','#7A5204'],3:['#F0FCFF','#5CC6F2','#163F96'],
+  41:['#CFEBFF','#2F7FE0','#0A1F55'],42:['#F0D9FF','#9B4BE0','#30105F'],43:['#FFD6E8','#E0407F','#5A0C32'],44:['#FF9A8A','#C0182E','#2E0306'],
+  51:'pt',52:'au',53:'gx',54:'rb'};
+ const ball=(cx,cy,r,id,key)=>{const p=BALL[key];
+  const lin=st=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${st.map((c,i)=>`<stop offset="${i/(st.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  if(p==='pt')return `<defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F3E3B0"/><stop offset="1" stop-color="#9C7A2C"/></radialGradient></defs>`+ballBody(cx,cy,r,id);
+  if(p==='au')return `<defs>${lin(['#B8FFE0','#3FE0A0','#22B8D6','#7A6BFF','#FF8AD8'])}</defs>`+ballBody(cx,cy,r,id);
+  if(p==='gx')return `<defs><radialGradient id="${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#6F7BFF"/><stop offset=".5" stop-color="#22207A"/><stop offset="1" stop-color="#080624"/></radialGradient></defs>`+ballBody(cx,cy,r,id)+[[-.4,-.2],[.3,-.45],[.45,.25],[-.2,.45],[.1,.05],[-.55,.2]].map(([a,b],i)=>`<circle cx="${cx+a*r}" cy="${cy+b*r}" r="${i%2?1.4:2.2}" fill="#fff"/>`).join('');
+  return `<defs>${p==='rb'?`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B8B"/><stop offset=".25" stop-color="#FFB443"/><stop offset=".45" stop-color="#FFE45E"/><stop offset=".62" stop-color="#5CD68A"/><stop offset=".8" stop-color="#4DA3FF"/><stop offset="1" stop-color="#B05CFF"/></linearGradient>`:`<radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${p[0]}"/><stop offset=".55" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></radialGradient>`}</defs>
+ `+ballBody(cx,cy,r,id)};
+ const ballBody=(cx,cy,r,id)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})" stroke="${K}" stroke-width="3"/>
+  <g stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M${cx} ${cy-r}V${cy+r}M${cx-r} ${cy}H${cx+r}"/><path d="M${cx-r*.72} ${cy-r*.7}Q${cx-r*.25} ${cy} ${cx-r*.72} ${cy+r*.7}M${cx+r*.72} ${cy-r*.7}Q${cx+r*.25} ${cy} ${cx+r*.72} ${cy+r*.7}"/></g>
+  <path d="M${cx-r*.6} ${cy-r*.3}Q${cx-r*.5} ${cy-r*.75} ${cx-r*.1} ${cy-r*.85}" stroke="#fff" stroke-width="${r*.12}" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ const shield=(g,k)=>`<path d="M100 30 L154 46 V98 Q154 146 100 172 Q46 146 46 98 V46Z" fill="url(#${g})" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 40 L144 53 V98 Q144 138 100 160 Q56 138 56 98 V53Z" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+  <path d="M100 30 V172" stroke="#000" stroke-width="0" />
+  <path d="M100 40 L144 53 V98 Q144 138 100 160Z" fill="#000" opacity="${k||.18}"/>`;
+ const gem=(x,y,s,c)=>`<path d="M${x} ${y-s} L${x+s*.8} ${y} L${x} ${y+s} L${x-s*.8} ${y}Z" fill="${c}" stroke="${K}" stroke-width="1.8"/><path d="M${x} ${y-s} L${x+s*.3} ${y} L${x} ${y+s}" fill="#fff" opacity=".5"/>`;
+ const mir=s=>`<g transform="translate(200 0) scale(-1 1)">${s}</g>`;
+ const crown=(y,g,gc)=>`<path d="M72 ${y} L64 ${y-26} L84 ${y-12} L100 ${y-34} L116 ${y-12} L136 ${y-26} L128 ${y}Z" fill="url(#${g})" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>${gem(100,y-14,6,gc)}<circle cx="64" cy="${y-28}" r="3.5" fill="${gc}" stroke="${K}" stroke-width="1.5"/><circle cx="136" cy="${y-28}" r="3.5" fill="${gc}" stroke="${K}" stroke-width="1.5"/><circle cx="100" cy="${y-36}" r="4" fill="${gc}" stroke="${K}" stroke-width="1.5"/>`;
+ function draw(ti,sub=1,anim=true){
+  const id='e'+(n++),g=id+'g',c=MET[ti];let defs=grad(g,c),back='',front='',mid='';
+  if(ti<=2){
+   if(ti>=1)back+=`<path d="M100 10 L112 34 H88Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+   if(ti>=1){const side=`<path d="M48 70 L30 62 L36 84 L48 90Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;back+=side+mir(side)}
+   if(ti===2){const horn=`<path d="M52 52 Q22 44 10 18 Q34 26 50 34 Q40 20 44 6 Q58 26 62 44Z" fill="url(#${g})" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M52 50 Q30 42 18 24" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>`;back+=horn+mir(horn)
+    front+=`<path d="M66 160 L100 186 L134 160 L124 178 L100 196 L76 178Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`}
+   mid=shield(g)+`<circle cx="100" cy="100" r="40" fill="${c[3]}" stroke="${K}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="${c[1]}" stroke-width="2" opacity=".8"/>`+ball(100,100,32,id+'b',ti);
+  }else if(ti===3){
+   defs+=`<radialGradient id="${id}gl"><stop offset="0" stop-color="#7FD6FF" stop-opacity=".8"/><stop offset="1" stop-color="#7FD6FF" stop-opacity="0"/></radialGradient>`;
+   back+=`<circle cx="100" cy="100" r="96" fill="url(#${id}gl)"/>`;
+   const wing=`<path d="M54 60 L4 34 L30 70 L0 80 L36 96 L10 118 L50 112Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M54 60 L30 70 L50 112M36 96 L50 90" stroke="#fff" stroke-width="1.8" fill="none" opacity=".7"/>`;
+   back+=wing+mir(wing)+`<path d="M100 2 L116 30 L100 44 L84 30Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M100 2 L100 44 M84 30 L116 30" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
+   front+=`<path d="M70 158 L100 196 L130 158 L100 176Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+   mid=shield(g,.22)+`<circle cx="100" cy="100" r="40" fill="#0e2a66" stroke="${K}" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="#E9FBFF" stroke-width="2"/>`+ball(100,100,32,id+'b',3);
+  }else{
+   const L=ti===4,gc=L?LGEM[sub-1]:MGLOW[sub-1][0],cape=L?LCAPE[sub-1]:'#2a1a66';
+   const bright=[.0,.08,.16,.26][sub-1];
+   defs+=`<radialGradient id="${id}h"><stop offset="0" stop-color="${gc}" stop-opacity="${.35+bright}"/><stop offset="1" stop-color="${gc}" stop-opacity="0"/></radialGradient>`;
+   if(!L){
+    const mg=MGLOW[sub-1];
+    defs+=`<linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1">${mg.map((s,i)=>`<stop offset="${i/(mg.length-1)}" stop-color="${s}"/>`).join('')}</linearGradient>`;
+    back+=`<circle cx="100" cy="100" r="98" fill="url(#${id}h)"/><circle cx="100" cy="98" r="88" fill="none" stroke="url(#${id}r)" stroke-width="6"/><circle cx="100" cy="98" r="80" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 6" opacity=".8"/>`+
+     [[18,40],[182,46],[12,150],[188,140],[100,4],[40,186],[160,188]].map(([x,y],i)=>`<path d="M${x} ${y-7} l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2Z" fill="#fff" opacity="${.6+i%3*.15}"/>`).join('');
+   }else back+=`<circle cx="100" cy="100" r="94" fill="url(#${id}h)"/>`;
+   /* 披風旗幟 */
+   back+=`<path d="M62 120 L52 192 L72 178 L82 196 L90 140Z" fill="${cape}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`+mir(`<path d="M62 120 L52 192 L72 178 L82 196 L90 140Z" fill="${cape}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`);
+   /* 大翼 */
+   const wing=`<path d="M60 70 Q24 54 4 22 Q30 30 42 34 Q20 16 18 -2 Q46 22 58 34 Q48 12 56 -4 Q70 26 74 50Z" fill="url(#${g})" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M58 64 Q30 50 14 30M62 52 Q46 32 34 14" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/><path d="M52 96 Q14 96 0 74 Q22 76 34 78 Q12 64 8 48 Q34 66 54 74Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+   back+=wing+mir(wing);
+   /* 鬃毛光圈 */
+   const spikes=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8-Math.PI/2,a1=a-.17,a2=a+.17,r1=40,r2=i%2?54:62;return `<path d="M${100+r1*Math.cos(a1)} ${104+r1*Math.sin(a1)} L${100+r2*Math.cos(a)} ${104+r2*Math.sin(a)} L${100+r1*Math.cos(a2)} ${104+r1*Math.sin(a2)}Z"/>`}).join('');
+   mid=`<g fill="url(#${g})" stroke="${K}" stroke-width="2.5" stroke-linejoin="round">${spikes}</g>
+    <circle cx="100" cy="104" r="42" fill="url(#${g})" stroke="${K}" stroke-width="3.5"/><circle cx="100" cy="104" r="36" fill="${L?'#1a1206':'#120a3a'}" stroke="${K}" stroke-width="2"/>`+ball(100,104,31,id+'b',ti*10+sub)+crown(62,g,gc);
+   front+=`<path d="M72 150 Q100 166 128 150 L120 168 Q100 178 80 168Z" fill="url(#${g})" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`+
+    Array.from({length:sub},(_,i)=>gem(100+(i-(sub-1)/2)*15,160,6,gc)).join('');
+  }
+  let fxB='',fxF='';
+  const lv=!anim||ti<4?0:(ti===4?sub:4+sub);
+  if(lv){
+   const c=ti===4?['#FFD45A','#FFF3C4']:['#FFFFFF','#B48CFF'];
+   const spd=Math.max(2.2,9-lv*.8);
+   const sty=(an,d,del=0)=>`style="transform-box:view-box;transform-origin:100px 100px;animation:${an} ${d}s ${del}s linear infinite"`;
+   fxB+=`<circle cx="100" cy="100" r="80" fill="${c[0]}" opacity=".25" style="transform-box:view-box;transform-origin:100px 100px;animation:fxPulse ${Math.max(1.2,3-lv*.2)}s ease-in-out infinite"/>`;
+   if(lv>=2)fxB+=`<g ${sty('fxSpin',spd)}><circle cx="100" cy="100" r="92" fill="none" stroke="${c[0]}" stroke-width="2.5" stroke-dasharray="3 9" opacity=".8"/></g>`;
+   if(lv>=4)fxB+=`<g ${sty('fxSpin',spd*2.2)} opacity=".35">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,b=a+.12;return `<path d="M100 100 L${100+110*Math.cos(a)} ${100+110*Math.sin(a)} L${100+110*Math.cos(b)} ${100+110*Math.sin(b)}Z" fill="${c[1]}"/>`}).join('')}</g>`;
+   if(lv>=5)fxB+=`<g ${sty('fxSpin',spd*.8)}>${[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return `<circle cx="${100+98*Math.cos(a)}" cy="${100+98*Math.sin(a)}" r="${3+i%2*1.5}" fill="${i%2?c[1]:'#7FE3FF'}"/>`}).join('')}</g>`;
+   if(lv>=6)fxB+=`<g ${sty('fxSpinR',spd*1.3)}><ellipse cx="100" cy="100" rx="104" ry="30" fill="none" stroke="#7FE3FF" stroke-width="2" opacity=".7"/></g>`;
+   if(lv>=3){const n=lv>=7?10:6;fxF+=Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n+.3,r=70+(i%3)*12,x=100+r*Math.cos(a),y=100+r*Math.sin(a);return `<path d="M${x} ${y-6} l1.8 4.2 l4.2 1.8 l-4.2 1.8 l-1.8 4.2 l-1.8 -4.2 l-4.2 -1.8 l4.2 -1.8Z" fill="#fff" style="transform-box:fill-box;transform-origin:center;animation:fxTwinkle ${1.6+(i%3)*.4}s ${i*.25}s ease-in-out infinite"/>`}).join('')}
+   if(lv>=7)fxF+=[0,1].map(i=>`<g style="animation:fxMeteor ${2.6+i}s ${i*1.3}s linear infinite"><path d="M${150+i*20} ${-4+i*10} l-30 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${150+i*20}" cy="${-4+i*10}" r="3" fill="#FFE45E"/></g>`).join('');
+   if(lv>=8)fxB+=`<g style="animation:fxHue 4s linear infinite">${''}<circle cx="100" cy="98" r="96" fill="none" stroke="url(#${id}r)" stroke-width="4" opacity=".9"/></g>`;
+  }
+  return `<svg viewBox="-6 -10 212 216" aria-hidden="true"${lv?` class="fx fx${lv}"`:''}><defs>${defs}</defs>${fxB}${back}${mid}${front}${fxF}</svg>`;
+ }
+ return draw;
+})();
+
+/* ===== 遊戲卡（中央為段位徽章） ===== */
+const SKN={dribble:['穩定控球','運球不怕干擾，球在你手上很安心'],pass:['精準助攻','總能把球送到隊友最舒服的位置'],shoot:['神準出手','投籃動作穩定，敢在對的時機出手'],def:['鐵壁防守','蹲低、滑步、搶籃板都很到位'],sense:['閱讀全場','看得出空檔，知道下一步該去哪裡'],body:['體能引擎','跑跳撐得久，急停轉身很穩']};
+const FR={0:['#F3C9A0','#C07E48','#5E3216'],1:['#FFFFFF','#C9D0D8','#5E6874'],2:['#FFF3B8','#E8B52A','#6B4604'],3:['#E9FBFF','#5CC6F2','#163F96']};
+const GLOW={0:'#E8A06A',1:'#DDE6F0',2:'#FFD45A',3:'#7FD6FF'};
+function gameCard(sc,name,age){
+  const ti=sc.ti,t=TIERS[ti],f=FR[ti],g=GLOW[ti],id='gc'+(++gcN),K='#0b0906',a=sc.areas;
+  const v=x=>Math.round(x*200);
+  const atk=v((a.dribble+a.pass+a.shoot)/3),dfn=v((a.def+a.body)/2),drv=v(a.drive),iq=v(a.sense);
+  const lv=Math.round(sc.skill*20);
+  const rays=Array.from({length:28},(_,i)=>{const q=i*Math.PI/14,b=q+.06;return `<path d="M240 240 L${240+420*Math.cos(q)} ${240+420*Math.sin(q)} L${240+420*Math.cos(b)} ${240+420*Math.sin(b)}Z" fill="${g}" opacity=".13"/>`}).join('');
+  const parts=Array.from({length:36},(_,i)=>`<circle cx="${30+(i*97)%420}" cy="${100+(i*53)%280}" r="${1.4+i%3}" fill="${g}" opacity="${.35+(i%4)*.15}"/>`).join('');
+  const mc=`<g fill="none" stroke="${g}" opacity=".45"><circle cx="240" cy="240" r="140" stroke-width="2.5"/><circle cx="240" cy="240" r="126" stroke-width="1.2" stroke-dasharray="5 6"/>${Array.from({length:6},(_,i)=>{const q=i*Math.PI/3;return `<path d="M${240+140*Math.cos(q)} ${240+140*Math.sin(q)} L${240+140*Math.cos(q+2.094)} ${240+140*Math.sin(q+2.094)}"/>`}).join('')}</g>`;
+  const stat=(x,y,ic,l,val)=>`<g transform="translate(${x} ${y})"><rect width="210" height="40" rx="6" fill="#000" fill-opacity=".45" stroke="${f[1]}" stroke-opacity=".5"/><text x="12" y="27" font-size="17">${ic}</text><text x="40" y="26" font-size="16" fill="#cfc6b2">${l}</text><text x="198" y="29" text-anchor="end" font-size="23" font-weight="700" fill="#fff" font-family="Oswald,sans-serif">${val}</text></g>`;
+  const skill=(y,tag,nm,desc)=>`<g transform="translate(26 ${y})"><rect width="428" height="58" rx="6" fill="#000" fill-opacity=".5" stroke="${f[1]}" stroke-opacity=".6"/><rect x="8" y="8" width="${tag.length*14+16}" height="20" rx="3" fill="${f[0]}"/><text x="16" y="23" font-size="13" font-weight="700" fill="${K}">${tag}</text><text x="${tag.length*14+34}" y="24" font-size="16" font-weight="700" fill="${f[0]}">${esc(nm)}</text><text x="12" y="47" font-size="14" fill="#e5dccb">${esc(desc)}</text></g>`;
+  const corner=(x,y,sx,sy)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M0 46 V14 Q0 0 14 0 H46" stroke="${f[0]}" stroke-width="5" fill="none"/><path d="M10 40 Q10 10 40 10" stroke="${f[0]}" stroke-width="2.5" fill="none"/><circle cx="14" cy="14" r="5" fill="${f[0]}" stroke="${K}" stroke-width="1.5"/></g>`;
+  const top=SKN[sc.top[0]];
+  return `<svg class="gcard${ti>=2?' shiny':''}" viewBox="0 0 480 690" role="img" aria-label="${esc(name||'球員')}的${t.n}段位卡"><defs>
+   <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${f[0]}"/><stop offset=".3" stop-color="${f[1]}"/><stop offset=".55" stop-color="${f[2]}"/><stop offset=".8" stop-color="${f[1]}"/><stop offset="1" stop-color="${f[0]}"/></linearGradient>
+   <linearGradient id="${id}x" x1="0" x2="1"><stop offset="0" stop-color="#3FD6FF"/><stop offset="1" stop-color="#B6F3FF"/></linearGradient>
+   <radialGradient id="${id}r"><stop offset="0" stop-color="${g}" stop-opacity=".55"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></radialGradient>
+   <clipPath id="${id}c"><rect x="22" y="92" width="436" height="300" rx="6"/></clipPath></defs>
+   <rect x="2" y="2" width="476" height="686" rx="18" fill="url(#${id}f)" stroke="${K}" stroke-width="3"/>
+   <rect x="14" y="14" width="452" height="662" rx="10" fill="#14110b" stroke="${K}" stroke-width="2"/>
+   <rect x="14" y="14" width="452" height="72" rx="10" fill="#211b10"/>
+   <g transform="translate(22 18) scale(.3)">${EMBS(ti)}</g>
+   <text x="92" y="48" font-size="30" font-weight="900" fill="#fff">${t.n}</text>
+   <text x="94" y="72" font-size="14" fill="${f[0]}">${esc(name||'球員')} · ${esc(age||'')}</text>
+   <g transform="translate(404 26)"><rect width="50" height="48" rx="6" fill="#000" stroke="${f[1]}" stroke-width="2"/><text x="25" y="20" text-anchor="middle" font-size="11" fill="#b5ab97">段位</text><text x="25" y="41" text-anchor="middle" font-size="20" font-weight="700" fill="${f[0]}" font-family="Oswald,sans-serif">★${ti+1}</text></g>
+   <g clip-path="url(#${id}c)"><rect x="22" y="92" width="436" height="300" fill="#0f0c07"/><g transform="translate(0 2)">${rays}</g><circle cx="240" cy="242" r="150" fill="url(#${id}r)"/>${mc}${parts}
+    <g class="emb"><g transform="translate(116 112) scale(1.17)">${EMBS(ti)}</g></g></g>
+   <rect x="22" y="92" width="436" height="300" rx="6" fill="none" stroke="${f[1]}" stroke-width="2.5"/>
+   <rect x="30" y="100" width="${(ti+1)*20+16}" height="28" rx="14" fill="#000" fill-opacity=".6"/>${Array.from({length:ti+1},(_,i)=>`<path d="M${48+i*20} 105 L${55+i*20} 114 L${48+i*20} 123 L${41+i*20} 114Z" fill="#5FD3FF" stroke="${K}" stroke-width="2"/>`).join('')}
+   <g transform="translate(26 402)"><text x="0" y="26" font-size="16" fill="#cfc6b2">Lv.</text><text x="28" y="28" font-size="30" font-weight="700" fill="#fff" font-family="Oswald,sans-serif">${lv}</text><text x="74" y="28" font-size="15" fill="#b5ab97">/100</text>
+    <rect x="124" y="12" width="300" height="14" rx="7" fill="#000" stroke="${f[1]}" stroke-opacity=".6"/><rect x="126" y="14" width="${296*lv/100}" height="10" rx="5" fill="url(#${id}x)"/></g>
+   ${stat(26,446,'🏀','進攻力',atk)}${stat(244,446,'🛡️','防守力',dfn)}${stat(26,492,'🔥','主動性',drv)}${stat(244,492,'🧠','球商',iq)}
+   ${skill(544,'招牌技能',top[0],top[1])}
+   ${skill(608,'下一個挑戰',AN[sc.weak]+'升級',TIPS[sc.weak])}
+   ${corner(8,8,1,1)}${corner(472,8,-1,1)}${corner(8,682,1,-1)}${corner(472,682,-1,-1)}
+   <rect x="196" y="672" width="88" height="16" rx="4" fill="#000" stroke="${f[1]}"/><text x="240" y="684" text-anchor="middle" font-size="11" fill="${f[0]}" font-family="Oswald,sans-serif">CDB · No.00${ti+1}</text>
+  </svg>`;
+}
+let gcN=0;
+const EMBS=(t,s)=>EMB(t,s).replace('<svg ','<svg width="212" height="216" ');
+
+const other=()=>S.role==='kid'?'parent':'kid';
+const otherName=()=>S.role==='kid'?'家長':'孩子';
+
+function render(){
+  const f=({landing:vLanding,dex:vDex,intro:vIntro,quiz:vQuiz,result:vResult})[S.screen];
+  document.body.classList.toggle('dark',S.screen==='landing');
+  app.innerHTML=f();window.scrollTo(0,0);
+  if(S.screen==='result')syncSend();
+}
+
+function vLanding(){return `<div class="landing fade">
+ <div class="kick" style="letter-spacing:.12em;font-family:Oswald,sans-serif">CDB BASKETBALL TRAINING</div><div class="oline"></div>
+ <h1>籃球能力段位</h1>
+ <div class="embrow" aria-hidden="true">${[0,1,2,3].map(i=>EMB(i)).join('')}</div>
+ <p>26 題、約 3 分鐘，拿到你的段位卡，看看你現在在哪一階。</p>
+ <div class="row"><button class="btn or" data-a="start">開始測驗</button><button class="btn" data-a="dex">看全部段位</button></div>
+ <p style="font-size:13px;color:#b5ab97">小朋友年紀小的話，可以由家長陪著唸題目</p>
+</div>`}
+
+const CERT=[
+ ['重設','個人能力｜心理韌性',['心態：失誤後 5 秒內回防，不停在原地','心態：不會的動作也敢第一個試','團隊：分組比賽中，至少叫一次隊友名字或幫隊友加油','得分：一場分組比賽中，靠自己的個人能力得分超過 5 分']],
+ ['接納','個人能力｜情緒調節＋成長型思維',['心態：被糾正時不頂嘴，先說「好」再馬上試','心態：輸了仍完成練習、不發脾氣','團隊：隊友失誤時不責怪，說「沒關係，下一球」','得分：一場分組比賽中，靠自己的個人能力得分超過 8 分']],
+ ['堅持','團隊合作｜逆境堅持',['比賽：分組比賽落後時，帶隊追分不放棄','團隊：落後時主動拍手、喊話鼓勵隊友','得分：一場分組比賽中，主動配合團隊得分超過 5 分']],
+ ['關鍵','團隊合作｜勇氣與擔當',['比賽：在重要關頭敢挺身而出，並且把壓力扛下','團隊：在重要關頭勇於與隊友在場上溝通','得分：一場分組比賽中，主動配合團隊進攻得分超過 10 分']],
+ ['傳承','平等對待｜自主成長',[['心態：自己設定每月目標，練習後主動複盤「哪裡進步、下次改什麼」','課後說得出自己的目標和進度'],['貢獻：主動教學弟妹一個動作，用對方聽得懂的方式教到會','蹲下來示範，讓學弟妹自己試，不搶著做'],['團隊：願意跟程度較弱的隊友同組，並且傳球給他','不挑隊友，會把球交給比較少碰到球的人'],['比賽態度：不論對手強弱、比分多少，全場維持同樣強度','大勝不放水，大輸不擺爛']]],
+ ['守護','看見努力的鼓勵｜情緒穩定',[['心態：自己失誤或輸球時，10 秒內調整好情緒','不摔球、不抱怨，深呼吸後回到位置'],['貢獻：隊友失誤時第一個上前，說出對方做到的努力，不只說「很棒」','「你剛剛有回防，下一球一樣」這種具體的鼓勵'],['團隊：比分落後或氣氛低迷時，主動帶動全隊情緒','死球或暫停時，把隊友聚在一起拍手、喊口號'],['比賽態度：輸球後主動跟對手握手、說謝謝','不用教練提醒，自己走過去']]],
+ ['領航','不完美的勇氣｜全隊信心',[['心態：犯錯後先承認，再說出原因和修正方法','「剛剛是我沒換防，下一球我來」'],['貢獻：暫停或死球時主動發言，帶隊友討論接下來怎麼打','說得出具體做法，不只是喊加油'],['團隊：落後時提出一個全隊都做得到的小目標，讓大家相信追得回來','「我們先守住三球」「先拿下一分」'],['比賽態度：判決不利時仍尊重裁判，並先穩住隊友','自己不抱怨判決，還會拉住想爭論的隊友']]],
+ ['榜樣','為團隊付出｜運動家精神',[['心態：出勤和態度都穩定，連續 3 個月沒有無故缺課','準時、裝備帶齊、主動暖身'],['貢獻：不用提醒就主動收器材、整理場地、照顧新同學','新同學第一次來，會主動帶他'],['團隊：把球隊勝利放在個人數據前面','有更好的出手機會時，願意把球傳出去'],['比賽態度：不論輸贏，都尊重對手、裁判和規則，也帶隊友一起做到','賽後帶隊友向對手、裁判致意'],'最後由教練團與隊友一起提名']]
+];
+const DEX=[[0,0,'青銅','剛開始認識球'],[1,0,'白銀','基本動作成形'],[2,0,'黃金','技術扎實穩定'],[3,0,'鑽石','對抗中用得出來'],
+ [4,1,'菁英 I'],[4,2,'菁英 II'],[4,3,'菁英 III'],[4,4,'菁英 IV'],[5,1,'大師 I'],[5,2,'大師 II'],[5,3,'大師 III'],[5,4,'大師 IV']];
+function vDex(){return `<div class="dex fade">
+ <h1>CDB 籃球段位</h1><p class="dsub">12 個段位｜青銅到鑽石由測驗決定，菁英與大師由教練現場認證</p>
+ <div class="dgrid">${DEX.map(([t,s,n,d],i)=>{
+   if(t<4)return `<div class="drow">${EMB(t,s)}<div><b>${i+1}. ${n}</b><span>${d}</span></div></div>`;
+   const c=CERT[i-4];
+   return `<details class="drow dcert"><summary>${EMB(t,s)}<div><b>${i+1}. ${n}｜${c[0]}</b><span>${c[1]}・點開看升級條件</span></div></summary><ul>${c[2].map(x=>Array.isArray(x)?`<li>${x[0]}<small class="obs">場上會看到：${x[1]}</small></li>`:`<li>${x}</li>`).join('')}</ul></details>`}).join('')}</div>
+ <div class="rule"><b>認證規則</b><span>分組比賽與上課中觀察，都要連續 3 堂課做到；每一階的條件全部達成才升級；段位只升不降。先有個人能力，才有團隊合作：菁英 I～II 建立個人能力，菁英 III 起轉向團隊合作。</span></div>
+ <div class="center" style="margin-top:22px"><button class="btn or" data-a="start">開始測驗</button></div>
+ <div class="center"><button class="link" style="color:#9fb3d1" data-a="home">返回首頁</button></div></div>`}
+
+function vIntro(){return `<div class="page fade"><div class="oline"></div>
+ <h1>想知道自己在球場上<br>是哪一張卡嗎？</h1>
+ <p class="sub">這不是考試。請用「最近一個月」實際上課、比賽的樣子回答，而不是希望的樣子。</p>
+ <div><span class="flab">我是…</span><div class="chips"><button class="chip" data-a="role" data-v="kid" aria-pressed="${S.role==='kid'}">小朋友（自己作答）</button>
+  <button class="chip" data-a="role" data-v="parent" aria-pressed="${S.role==='parent'}">家長（替孩子觀察作答）</button></div></div>
+ <div class="field"><label for="nm">球員暱稱</label><input id="nm" type="text" maxlength="12" placeholder="請輸入暱稱" value="${esc(S.name)}" autocomplete="off"></div>
+ <div><span class="flab">年齡組</span><div class="chips">${AGES.map(a=>`<button class="chip" data-a="age" data-v="${a[0]}" aria-pressed="${S.age===a[0]}">${a[0]}<small style="font-weight:400"> ${a[1]}</small></button>`).join('')}</div></div>
+ <div class="err" id="err">${esc(S.msg)}</div>
+ <button class="btn ink" data-a="begin">開始作答</button>
+ <div class="center"><button class="link" data-a="home">返回首頁</button></div></div>`}
+
+function vQuiz(){
+  const p=Math.round((S.idx+1)/N*100),cur=S.ans[S.idx],ri=ORDERIDX[S.idx],lb=LABELS[S.role];
+  return `<div class="bar"><i style="width:${p}%"></i></div>
+  <section class="quiz fade" aria-label="第 ${S.idx+1} 題，共 ${N} 題">
+   <div class="qhead"><div class="qno">${String(S.idx+1).padStart(2,'0')}<small>/ ${N}</small></div><span class="qarea">${AN[RAW[ri][0]]}</span></div>
+   <h2>${esc(qtext(S.idx,S.role,S.age))}</h2>
+   ${S.idx===0?`<div class="remind"><b>答題小提醒：</b><br>${S.role==='kid'?'想一想你最近上課、比賽時的樣子，照真的情形選就好。':'請以孩子最近一個月實際的表現回答，而不是期待的樣子。'}</div>`:''}
+   <div class="scale" role="radiogroup">${lb.map((l,i)=>`<button class="opt" role="radio" aria-checked="${cur===i+1}" data-a="ans" data-v="${i+1}" aria-label="${l}"><div class="node"></div><span>${l}</span></button>`).join('')}</div>
+   <div class="nav"><button data-a="back">⟵ ${S.idx===0?'返回':'上一題'}</button><button data-a="sound">音效：${S.sound?'開':'關'}</button></div>
+  </section>`}
+
+function vResult(){
+  const m=S.res[S.role],sc=score(m.ans),r=ROLES[sc.role];
+  return `<div class="res fade">
+   <div class="hero"><div class="kick">${S.role==='kid'?'你的段位是':'家長觀察到的段位是'}</div><h1 style="color:${FR[sc.ti][0]}">${TIERS[sc.ti].n}</h1>
+    <div class="gwrap">${gameCard(sc,m.name,m.age)}</div>
+    <p style="margin:0;font-size:13px;color:#b5ab97">截圖這張卡，就是你這個月的段位卡 #CDB籃球段位</p></div>
+   ${sc.ti===3?`<div class="legend">${EMB(4,1)}<div><h3>菁英挑戰解鎖！</h3><p>你已經到鑽石了。菁英段位不能靠測驗拿到，要在課堂上完成教練的「菁英挑戰」，由教練現場認證，才能升級成菁英卡。菁英分 I～IV 四階，再往上還有大師 I～IV！</p></div></div>`:''}
+   <div class="blk"><h3>你的球場風格：${r.n}</h3><p style="color:var(--muted);font-size:14px">${r.axis}</p></div>
+   <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+   ${r.c.map(c=>`<div class="blk"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}
+   <div class="blk"><h3>能力地圖</h3>
+    <div class="rows">${AREAS.map(([k,n])=>{const v=sc.areas[k];return `<div class="row"><div class="lab"><span>${n}</span><span>${sc.top.includes(k)?'<span class="badge hot">招牌</span>':''}${k===sc.weak?'<span class="badge">下一個挑戰</span>':''}<span class="v">${fmt(v)}</span></span></div><div class="track"><i style="width:${(v-1)/4*100}%"></i></div></div>`}).join('')}</div>
+    <p class="note">滿分是 5。這是自評，不是考試，數字只用來找出現在最適合練的地方。</p></div>
+   ${S.role==='parent'?vGrowth(sc,m):KIDMODE==='B'?vKidGrowth(sc,m):`<div class="tip"><h3 style="font-size:17px;font-weight:900;margin-bottom:4px">這週可以先練</h3><p style="margin:0"><b>${AN[sc.weak]}</b>：${TIPS[sc.weak]}</p></div>`}
+   ${vSend(m)}
+   <p class="end">下個月再抽一次，<br>看看卡片會不會升級數值。</p>
+   <div class="cta">
+    ${S.res[other()]?'':`<button class="btn ink" data-a="swap">換${otherName()}作答<small>看看${S.role==='kid'?'家長':'孩子'}怎麼看</small></button>`}
+    <button class="link" data-a="retake">重新作答</button></div></div>`}
+
+const GROW={
+ dribble:['運球時還常需要看球，有人靠近時容易掉球','先建立「抬頭運球」的習慣，再到有人干擾的情境練控球，上場才敢自己帶球推進。'],
+ pass:['傳球的準度和時機還不穩，容易錯過空檔的隊友','練習移動中傳接球，養成「先看再傳」的習慣，孩子會成為能串起隊友的人。'],
+ shoot:['投籃動作還沒固定，出手的信心不夠','先在近距離把動作做標準、累積投進的成功經驗，再慢慢拉開距離，信心會跟著長出來。'],
+ def:['防守站姿和移動還不夠紮實，容易被突破','加強蹲低、滑步和卡位，防守做得好的孩子，在團隊裡最容易被看見。'],
+ sense:['沒拿球的時候，還不太知道要跑去哪裡','透過小場對抗遊戲學空間觀念，懂得跑位後，孩子拿到球的機會自然變多。'],
+ body:['體能和身體協調還在發展，急停、轉身不夠穩','用敏捷梯、跳繩等協調訓練打底，身體穩了，技術學得快，也比較不容易受傷。'],
+ drive:['上場比較被動，還在等待「我可以」的感覺','需要在安全的環境累積小成功，被看見、被鼓勵，主動性才會慢慢長出來。']
+};
+function recOf(sc){
+  const shy=sc.areas.drive<T,low=sc.skill<T;
+  if(shy&&low)return ['one','先從一對一開始','孩子現在最需要的是安全感和「我做得到」的經驗。先在一對一把基本功打穩、建立信心，再進團體課，會更敢動。'];
+  if(shy)return ['one','一對一＋團體課','孩子技術其實不錯，只是上場還放不開。一對一幫他把能力變成自信，團體課讓他在隊友面前用出來。'];
+  if(low)return ['group','團體課為主＋一對一補強','孩子很有熱情、敢嘗試。團體課讓這股動力在對抗中持續發揮，再用一對一把「'+AN[sc.weak]+'」補起來，進步會最快。'];
+  return ['group','團體課＋一對一精進','孩子基本功和主動性都到位了。團體課挑戰菁英段位、學會帶動隊友；一對一針對「'+AN[sc.weak]+'」精進，往更高階邁進。'];
+}
+function vGrowth(sc,m){
+  const nm=esc(m.name||'孩子'),gaps=[sc.weak];if(sc.areas.drive<T&&sc.weak!=='drive')gaps.push('drive');
+  const rc=recOf(sc);
+  return `<div class="tip"><h3 style="font-size:18px;font-weight:900;margin-bottom:6px">${nm}目前的狀況</h3>
+    <p style="margin:0 0 8px"><b>強項：</b>${sc.top.map(k=>AN[k]).join('、')}，是${nm}在場上最有自信的地方。</p>
+    ${gaps.map(k=>`<p style="margin:0 0 6px"><b>目前缺少：</b>${GROW[k][0]}。</p>`).join('')}</div>
+   <div class="tip"><h3 style="font-size:18px;font-weight:900;margin-bottom:6px">給${nm}的成長建議</h3>
+    ${gaps.map(k=>`<p style="margin:0 0 6px"><b>${AN[k]}：</b>${GROW[k][1]}</p>`).join('')}</div>
+   <div class="blk"><h3>CDB 課程能怎麼幫${nm}</h3>
+    <div class="course${rc[0]==='one'?' hot':''}"><b>一對一家教課</b><p>教練一次只看${nm}一個人，針對「${AN[sc.weak]}」做專屬補強，動作修正最快；也適合慢熱、需要先建立信心的孩子。</p></div>
+    <div class="course${rc[0]==='group'?' hot':''}"><b>團體課</b><p>在對抗與合作中把技術用出來，學會團隊溝通、面對輸贏；也是 CDB 菁英、大師段位認證的地方。</p></div>
+    <div class="reco"><small>教練建議</small><b>${rc[1]}</b><p>${rc[2]}</p></div></div>`;
+}
+const KGROW={dribble:'先練「抬頭運球」，再試試看有人干擾時也能控好球，上場你就敢自己帶球衝了！',
+ pass:'多練移動中傳接球，記得「先看再傳」，你會變成最會串起隊友的人！',
+ shoot:'先在籃下把動作練標準、多投進幾球，信心夠了再慢慢退遠一點！',
+ def:'蹲低、滑步、卡位做好，防守厲害的人在場上最容易被看見！',
+ sense:'在小場比賽裡學會找空位，懂得跑位，你拿到球的機會就會變多！',
+ body:'跳繩、敏捷梯練起來，身體穩了，學什麼動作都會更快！',
+ drive:'每次上課試著先舉手、先要一次球，你會發現自己比想像中更厲害！'};
+function vKidGrowth(sc,m){
+  const rc=recOf(sc);
+  return `<div class="tip"><h3 style="font-size:18px;font-weight:900;margin-bottom:6px">想變得更強嗎？</h3>
+    <p style="margin:0 0 6px">你的招牌是<b>${sc.top.map(k=>AN[k]).join('、')}</b>，下一個要升級的是<b>${AN[sc.weak]}</b>。</p>
+    <p style="margin:0">${KGROW[sc.weak]}</p></div>
+   <div class="blk"><h3>CDB 怎麼幫你升級</h3>
+    <div class="course${rc[0]==='one'?' hot':''}"><b>一對一家教課</b><p>教練專門陪你練「${AN[sc.weak]}」，進步最快。</p></div>
+    <div class="course${rc[0]==='group'?' hot':''}"><b>團體課</b><p>跟隊友一起比賽、挑戰菁英段位，把技術用出來。</p></div></div>`;
+}
+const COURSES=['一對一家教課','團體課','都想了解','先不用'];
+function vSend(m){
+  if(m.sent)return `<div class="sent">✓ 結果已送給教練！新分頁顯示「已記錄你的回覆」就完成了，教練會盡快跟你聯絡。</div>`;
+  return `<div class="send"><h3>把結果送給教練</h3>
+   <p class="sub">教練會依照這份結果，幫${esc(m.name||'孩子')}安排適合的課程與練習。</p>
+   <div class="field"><label for="pn">家長姓名</label><input id="pn" type="text" maxlength="20" placeholder="例：王小姐" value="${esc(S.pname)}" autocomplete="name"></div>
+   <div class="field"><label for="ph">家長電話</label><input id="ph" type="tel" maxlength="16" placeholder="例：0912-345-678" value="${esc(S.phone)}" autocomplete="tel"></div>
+   <div><span class="flab" style="color:#F5EFE3">想進一步了解哪種課程？</span><div class="chips">${COURSES.map(c=>`<button class="chip dk" data-a="course" data-v="${c}" aria-pressed="${S.course===c}">${c}</button>`).join('')}</div></div>
+   ${S.res[other()]?'':`<p class="note" style="color:#FFD45A;margin:0">小提醒：${S.role==='kid'?'家長':'孩子'}也做一次測驗，教練能看到兩種視角，建議會更準。也可以先送出，之後再補。</p>`}
+   <label class="agree"><input id="ag" type="checkbox" ${S.agree?'checked':''}>我同意 CDB 籃球訓練俱樂部使用以上資料，安排孩子的課程並聯絡我，不會用於其他用途。</label>
+   <div class="err" id="err"></div>
+   ${FORM.url?`<a id="sendlink" class="btn or" href="#" target="_blank" rel="noopener" data-a="sendgo">送出結果給教練</a>`
+   :`<p class="note" style="color:#b5ab97;margin:0">教練的收件表單設定中，請先截圖這一頁傳給教練。</p>`}</div>`}
+
+/* ===== 送出：直接寫入 Google 表單 ===== */
+const okPhone=v=>/^[\d\-\s+()]{8,16}$/.test(v.trim())&&v.replace(/\D/g,'').length>=8;
+const sendReady=()=>S.pname.trim()&&okPhone(S.phone)&&S.agree;
+function formLink(m){
+  const sc=score(m.ans);
+  const r={who:m.role==='kid'?'孩子自評':'家長觀察',nick:m.name,age:m.age,tier:`${TIERS[sc.ti].n}（技術平均 ${fmt(sc.skill)}）`,role:ROLES[sc.role].n,
+    scores:AREAS.map(([k,n])=>`${n} ${fmt(sc.areas[k])}`).join('、'),
+    focus:`招牌：${sc.top.map(k=>AN[k]).join('、')}｜下一個挑戰：${AN[sc.weak]}`,
+    parent:S.pname.trim(),phone:S.phone.trim(),raw:m.ans.join(''),course:S.course||'未選'};
+  const q=new URLSearchParams();
+  for(const [k,id] of Object.entries(FORM.e))if(id)q.append('entry.'+id,r[k]??'');
+  q.append('submit','Submit');
+  return FORM.url.replace(/\/viewform.*$/,'/formResponse')+'?'+q.toString();
+}
+function syncSend(){const a=$('#sendlink');if(!a)return;const ok=sendReady();
+  a.style.opacity=ok?'1':'.45';a.setAttribute('aria-disabled',String(!ok));a.href=ok?formLink(S.res[S.role]):'#'}
+
+function startQuiz(){S.idx=0;S.ans=[];S.lock=false;S.screen='quiz';render()}
+function answer(v){
+  if(S.lock)return;S.lock=true;S.ans[S.idx]=v;thump();
+  document.querySelectorAll('.opt').forEach((o,i)=>o.setAttribute('aria-checked',String(i+1===v)));
+  setTimeout(()=>{
+    if(S.idx<N-1){S.idx++;S.lock=false;render()}
+    else{S.res[S.role]={role:S.role,name:S.name.trim(),age:S.age,ans:S.ans.slice(),sent:false};S.lock=false;S.screen='result';render()}
+  },240);
+}
+
+app.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='nm')S.name=t.value;else if(t.id==='pn'){S.pname=t.value;syncSend()}else if(t.id==='ph'){S.phone=t.value;syncSend()}});
+app.addEventListener('change',e=>{if(e.target.id==='ag'){S.agree=e.target.checked;syncSend()}});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v;
+  if(a==='start'){S.msg='';S.screen='intro';render()}
+  else if(a==='dex'){S.screen='dex';render()}
+  else if(a==='home'){S.msg='';S.screen='landing';render()}
+  else if(a==='role'){S.role=v;render()}
+  else if(a==='age'){S.age=v;render()}
+  else if(a==='begin'){if(!S.name.trim()){S.msg='先輸入一個暱稱吧！';render();$('#nm').focus();return}S.msg='';startQuiz()}
+  else if(a==='ans')answer(+v);
+  else if(a==='back'){if(S.idx===0){S.screen='intro';render()}else{S.idx--;S.lock=false;render()}}
+  else if(a==='sound'){S.sound=!S.sound;b.textContent='音效：'+(S.sound?'開':'關')}
+  else if(a==='swap'){S.role=other();startQuiz()}
+  else if(a==='retake'){S.res[S.role]=null;startQuiz()}
+  else if(a==='course'){S.course=v;document.querySelectorAll('[data-a=course]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));syncSend()}
+  else if(a==='sendgo'){
+    if(!sendReady()){e.preventDefault();$('#err').textContent=!S.pname.trim()?'請填寫家長姓名':!okPhone(S.phone)?'電話格式看起來不太對，請再確認':'請勾選同意，教練才能聯絡你';return}
+    S.res[S.role].sent=true;setTimeout(()=>{const y=window.scrollY;app.innerHTML=vResult();window.scrollTo(0,y)},300);
+  }
+});
+document.addEventListener('keydown',e=>{if(S.screen==='quiz'&&/^[1-5]$/.test(e.key))answer(+e.key)});
+render();
+}
+</script>
+</body></html>
